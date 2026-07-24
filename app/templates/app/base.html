@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CRUD App{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-light">
+    {% block content %}{% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script>
+        (function () {
+            const toastStyles = {
+                success: { background: "linear-gradient(to right, #00b09b, #96c93d)" },
+                error: { background: "linear-gradient(to right, #ff5f6d, #ffc371)" },
+                warning: { background: "linear-gradient(to right, #f7b733, #fc4a1a)" },
+                info: { background: "linear-gradient(to right, #2193b0, #6dd5ed)" },
+            };
+
+            function showToast(message, level) {
+                Toastify({
+                    text: message,
+                    duration: 2000,
+                    gravity: "bottom",
+                    position: "right",
+                    stopOnFocus: true,
+                    style: toastStyles[level] || toastStyles.info,
+                }).showToast();
+            }
+
+            {% if messages %}
+            {% for message in messages %}
+            showToast("{{ message|escapejs }}", "{{ message.tags|default:'info'|escapejs }}");
+            {% endfor %}
+            {% endif %}
+        })();
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

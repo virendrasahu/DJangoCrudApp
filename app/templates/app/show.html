@@ -1,0 +1,89 @@
+{% extends "app/base.html" %}
+
+{% block title %}Show Data{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h1 class="mb-0">Show Data Table</h1>
+        <a href="{% url 'insertpage' %}" class="btn btn-success">Add New / Home</a>
+    </div>
+    <table class="table m-2">
+        <thead>
+            <tr>
+                <th scope="col">S.No.</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Email</th>
+                <th scope="col">Contact</th>
+                <th scope="col">edit</th>
+                <th scope="col">delete</th>
+            </tr>
+        </thead>
+        {% if key1 %}
+        <tbody>
+            {% for data in key1 %}
+            <tr>
+                <th scope="row">{{ forloop.counter }}</th>
+                <td>{{ data.FirstName }}</td>
+                <td>{{ data.LastName }}</td>
+                <td>{{ data.Email }}</td>
+                <td>{{ data.Contact }}</td>
+                <td>
+                    <a href="{% url 'editPage' pk=data.id %}" class="btn btn-primary">Edit</a>
+                </td>
+                <td>
+                    <button
+                        type="button"
+                        class="btn btn-danger btn-delete"
+                        data-toggle="modal"
+                        data-target="#deleteConfirmModal"
+                        data-delete-url="{% url 'deleteData' pk=data.id %}"
+                        data-record-label="{{ data.FirstName }} {{ data.LastName }}"
+                    >
+                        Delete
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        {% endif %}
+    </table>
+</div>
+
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteConfirmModalLabel">Confirm Delete</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">Are you sure you want to delete this record? This action cannot be undone.</p>
+                <p class="text-muted small mt-2 mb-0" id="deleteRecordLabel"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <form id="deleteConfirmForm" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $('#deleteConfirmModal').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget);
+        var deleteUrl = button.data('delete-url');
+        var recordLabel = button.data('record-label');
+        $('#deleteConfirmForm').attr('action', deleteUrl);
+        $('#deleteRecordLabel').text(recordLabel ? 'Record: ' + recordLabel : '');
+    });
+</script>
+{% endblock %}

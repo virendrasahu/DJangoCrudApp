@@ -1,0 +1,55 @@
+{% extends "app/base.html" %}
+
+{% block title %}Insert Form{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h1 class="mb-0">Insert Form</h1>
+        <a href="{% url 'showPage' %}" class="btn btn-info">View All Records</a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-4 text-muted">Add a new student</h5>
+                    <form action="{% url 'insert' %}" method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="fname">First Name</label>
+                            <input type="text" class="form-control" id="fname" name="fname" placeholder="Enter first name" value="{{ fname|default:'' }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lname">Last Name</label>
+                            <input type="text" class="form-control" id="lname" name="lname" placeholder="Enter last name" value="{{ lname|default:'' }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter email" value="{{ email|default:'' }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact">Contact</label>
+                            <!-- <input type="tel" class="form-control" id="contact" name="contact" placeholder="Enter contact number" value="{{ contact|default:'' }}" required> -->
+                            <input
+                            type="tel"
+                            class="form-control"
+                            id="contact"
+                            name="contact"
+                            value="{{ key2.Contact }}"
+                            required
+                            minlength="10"
+                            maxlength="10"
+                            pattern="[0-9]{10}"
+                            inputmode="numeric"
+                            oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"
+                            placeholder="Enter 10-digit mobile number">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block mt-3">Insert</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
